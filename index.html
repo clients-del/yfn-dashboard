@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YFN Command Center — Better Brand Collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --signal-blue:#007aff; --signal-blue-tint:#eaf3ff; --signal-blue-deep:#0a5fc4;
+    --ink:#000000; --graphite:#3e3e3e; --smoke:#636363;
+    --paper:#ffffff; --ash:#f7f7f7;
+    --late:#b6432b; --late-bg:#fbe7e0; --late-border:#f0c4b3;
+    --dusk-1:#4a7ff2; --dusk-2:#7b7ed8; --dusk-3:#c98ab5; --dusk-4:#e8a87c;
+    --serif:'DM Serif Display', 'Playfair Display', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --glow: 0 0 0 5px var(--ash);
+    --glow-1: 0 0 0 1px var(--ash);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ash);color:var(--graphite);font-family:var(--sans);letter-spacing:-0.02em;}
+  a{color:inherit;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:linear-gradient(180deg,var(--dusk-1) 0%,var(--dusk-2) 30%,var(--dusk-3) 65%,var(--dusk-4) 100%);padding:20px 16px 70px;overflow:hidden;}
+  .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(20,15,25,0) 0%,rgba(20,15,25,.35) 100%);pointer-events:none;}
+  .navcap{max-width:640px;margin:0 auto 40px;background:#fff;border-radius:22px;box-shadow:var(--glow-1), 0 0.5px 0 0.5px rgba(255,255,255,.6) inset;padding:8px 8px 8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .navcap .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink);}
+  .brand-icon{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--dusk-1),var(--dusk-2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex-shrink:0;}
+  .navcap .right{display:flex;align-items:center;gap:6px;}
+  .sync-badge{font-size:10.5px;padding:5px 10px;border-radius:50px;font-weight:500;letter-spacing:0;white-space:nowrap;}
+  .sync-live{background:var(--signal-blue-tint);color:var(--signal-blue-deep);}
+  .sync-cached{background:var(--ash);color:var(--smoke);}
+  .ghost-btn{background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:50px;padding:6px 14px;font-size:11.5px;font-weight:500;font-family:var(--sans);cursor:pointer;}
+  .ghost-btn:hover{background:var(--ash);}
+  .hero-content{max-width:640px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+  .eyebrow{color:rgba(255,255,255,.85);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:#fff;margin:0 0 14px;}
+  .hero .sub{color:rgba(255,255,255,.92);font-size:16px;font-weight:500;margin:0 0 18px;}
+  .hero .date{color:rgba(255,255,255,.8);font-size:13px;margin-bottom:26px;}
+  .hero-pill{display:inline-block;background:#fff;color:#000;text-decoration:none;font-weight:600;font-size:14px;padding:14px 26px;border-radius:50px;box-shadow:inset 0 1px 0 0 #fff, 0 0 0 1px rgba(0,0,0,.1), 0 3px 2px 0 rgba(0,0,0,.08);}
+
+  /* ---------- Stat card overlapping hero ---------- */
+  .stats-float{max-width:640px;margin:-46px auto 0;padding:0 16px;position:relative;z-index:2;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border-radius:26px;box-shadow:var(--glow);padding:22px 8px;}
+  .stat{text-align:center;padding:0 6px;}
+  .stat .num{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);}
+  .stat .lbl{font-size:11px;color:var(--smoke);margin-top:4px;letter-spacing:-0.1px;}
+
+  /* ---------- Main content ---------- */
+  .wrap{max-width:640px;margin:0 auto;padding:50px 16px 60px;}
+  .card{background:#fff;border-radius:26px;box-shadow:var(--glow);padding:24px 22px;margin-bottom:22px;}
+  .section-title{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink);margin:0 0 16px;line-height:1.1;}
+  .note{color:var(--smoke);font-size:11.5px;font-weight:400;margin-left:2px;}
+
+  .priority-card{border:1px solid var(--late-border);background:var(--late-bg);border-radius:22px;padding:20px;margin-bottom:22px;}
+  .priority-banner{color:var(--late);font-weight:700;font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .priority-ok{border:1px solid #cfe0d8;background:#eef6f1;border-radius:22px;padding:20px;text-align:center;color:#2f6b4f;font-weight:600;font-size:14px;margin-bottom:22px;}
+
+  table{width:100%;border-collapse:collapse;}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--smoke);font-weight:600;padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.08);}
+  td{padding:10px 4px;font-size:14px;border-bottom:1px solid rgba(0,0,0,.06);color:var(--graphite);}
+  tr:last-child td{border-bottom:none;}
+  .row-done td{color:#b3b3b3;text-decoration:line-through;}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:4px 10px;border-radius:50px;white-space:nowrap;}
+  .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+  .b-late{background:var(--late-bg);color:var(--late);}
+  .b-late .dot{background:var(--late);}
+  .b-soon{background:var(--signal-blue-tint);color:var(--signal-blue-deep);}
+  .b-soon .dot{background:var(--signal-blue);}
+  .b-upcoming{background:var(--ash);color:var(--smoke);}
+  .b-upcoming .dot{background:#c7c7c7;}
+  .b-done{background:var(--ash);color:var(--smoke);}
+  .b-done .dot{background:#c7c7c7;}
+  .b-nodate{background:var(--ash);color:var(--smoke);}
+  .b-nodate .dot{background:#c7c7c7;}
+
+  .msg-box{border-left:3px solid var(--signal-blue);background:var(--ash);border-radius:12px;padding:16px 18px;margin-bottom:22px;}
+  .msg-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;color:var(--smoke);margin-bottom:6px;}
+  .msg-text{font-family:var(--serif);font-size:17px;color:var(--ink);line-height:1.3;}
+
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center;}
+  .chip{background:var(--ash);border:none;color:var(--smoke);font-size:12px;font-weight:500;padding:7px 14px;border-radius:50px;cursor:pointer;}
+  .chip.active{background:var(--signal-blue);color:#fff;}
+  .search{flex:1;min-width:140px;background:var(--ash);border:none;color:var(--graphite);border-radius:50px;padding:8px 15px;font-size:13px;outline:none;font-family:var(--sans);}
+  .search::placeholder{color:#9c9c9c;}
+
+  .list{border-radius:16px;overflow:hidden;}
+  .list-item{display:flex;align-items:center;gap:12px;padding:12px 6px;font-size:14px;border-bottom:1px solid rgba(0,0,0,.06);cursor:pointer;}
+  .list-item:last-child{border-bottom:none;}
+  .list-item.checked span.label{color:#b3b3b3;text-decoration:line-through;}
+  .list-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--signal-blue);cursor:pointer;flex-shrink:0;}
+
+  .callout{border-radius:22px;padding:20px 22px;margin-bottom:16px;}
+  .callout-accent{background:var(--signal-blue-tint);}
+  .callout-neutral{background:var(--ash);}
+  .callout h3{font-family:var(--serif);font-weight:400;margin:0 0 8px;font-size:19px;color:var(--ink);}
+  .callout p{margin:0;font-size:14px;line-height:1.5;color:var(--graphite);}
+
+  .cream-total td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none;}
+  .cream-total td:first-child{color:var(--ink);}
+  .cream-total td:last-child{color:var(--signal-blue-deep);font-size:16px;}
+  .amt{color:var(--graphite);font-weight:500;text-align:right;}
+  td.amt-cell{text-align:right;}
+
+  .cta{display:flex;justify-content:center;padding:8px 0 4px;}
+  .cta a{background:var(--signal-blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:15px 30px;border-radius:50px;display:inline-block;box-shadow:inset 0 1px 0 0 rgba(255,255,255,.4), 0 0 0 1px rgba(0,0,0,.06);}
+
+  .footer{text-align:center;color:#a3a3a3;font-size:11.5px;line-height:1.6;padding:26px 10px 0;}
+  .empty{color:#b3b3b3;font-size:13px;padding:12px 4px;}
+  .warn{background:#fff7ea;border:1px solid #f0dcae;color:#8a6412;border-radius:16px;padding:12px 16px;font-size:12.5px;line-height:1.6;margin:0 16px 20px;max-width:608px;margin-left:auto;margin-right:auto;}
+  .warn a{color:#8a6412;font-weight:600;}
+
+  @media(max-width:480px){ .hero h1{font-size:34px;} .stat .num{font-size:22px;} .stats{padding:18px 4px;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <nav class="navcap">
+    <div class="brand"><span class="brand-icon">➤</span> YFN Command Center</div>
+    <div class="right">
+      <span class="sync-badge" id="syncBadge">Loading…</span>
+      <button class="ghost-btn" id="refreshBtn">Refresh</button>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <div class="eyebrow" id="todayDate"></div>
+    <h1>Good morning, YFN.</h1>
+    <div class="sub">Wake up — it's time to lock in. 🔐</div>
+    <a class="hero-pill" id="sheetLink" href="#" target="_blank" rel="noopener">Open Your Project Tracker →</a>
+  </div>
+</div>
+
+<div class="stats-float">
+  <div class="stats" id="statsRow"></div>
+</div>
+
+<div id="warnBanner"></div>
+
+<div class="wrap">
+
+  <div id="priorityBlock"></div>
+
+  <div class="msg-box">
+    <div class="msg-label">Today's message from your business conscience</div>
+    <div class="msg-text" id="sillyMsg"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Active Projects</div>
+    <div class="controls">
+      <div class="chip active" data-filter="all">All</div>
+      <div class="chip" data-filter="late">Late</div>
+      <div class="chip" data-filter="soon">Due Soon</div>
+      <div class="chip" data-filter="upcoming">Upcoming</div>
+      <div class="chip" data-filter="done">Done</div>
+      <input class="search" id="searchBox" placeholder="Search projects…">
+    </div>
+    <table>
+      <thead><tr><th>Project</th><th>Due Date</th><th style="text-align:right;">Status</th></tr></thead>
+      <tbody id="projectsBody"></tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-accent">
+    <h3>Invoice Protocol</h3>
+    <p>Send invoices 30 days before the work is due. Not after. Not when you remember. 30 days ahead. Your clients budget in advance — let them budget for YOU. Check the sheet, find what's coming up next month, and get that invoice out today.</p>
+  </div>
+  <div class="callout callout-neutral">
+    <h3>Stay in Touch</h3>
+    <p>The relationship with your client is just as important as the work itself. When they feel like you're on top of it, they keep coming back. A quick "hey, just checking in" or "here's where we're at" goes a long way. Be the person they brag about — not the person they chase down.</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Monthly Recurring Tasks <span class="note">(checkmarks saved in your browser only)</span></div>
+    <div class="list" id="monthlyList"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Cream Arrangements</div>
+    <table>
+      <tbody id="creamBody"></tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <a id="sheetLink2" href="#" target="_blank" rel="noopener">Open Your Project Tracker →</a>
+  </div>
+
+  <div class="footer">Sent with love (and mild frustration) by your daily accountability system 🖤<br>Monday–Friday · Better Brand Collective</div>
+</div>
+
+<script>
+const SHEET_ID = '1cpeaNZShml7o6b03eh8l93HuUgZGJW7mgR-r04DMSsc';
+const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit#gid=0`;
+const csvUrl = (sheet) => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`;
+
+document.getElementById('sheetLink').href = SHEET_URL;
+document.getElementById('sheetLink2').href = SHEET_URL;
+
+// ---------- silly message pool (rotates daily, same logic as the email brief) ----------
+const MESSAGES = [
+"You smell that? That's bread in the oven. Tend to it, lad. 🍞","The Wi-Fi is fine. Your excuses are not. Log in. 💻",
+"Your clients didn't go MIA on YOU. Food for thought. 🤔","A reply isn't a loss. Silence is. Send the email. 📧",
+"Your camera is charged. Your client's patience? Less so. 📸","The early bird gets the invoice paid. The late bird gets ghosted. 🐦",
+"Adam. ADAM. Pick up the phone. It's opportunity calling. 📞","You've got unread emails like you've got undone projects — stacked. 📚",
+"Every day you don't follow up, your competitor does. Sleep on that. 😴","Today is a beautiful day to not be a flake. ❄️",
+"Your editing is fire. Your communication? Room for improvement, king. 🔥","Rise and grind. Mostly grind. Grind harder. Then follow up. 💪",
+"Somewhere right now a client is wondering if you're still alive. Text them. 👻","A 'checking in!' email has never hurt anyone. A missing invoice has. 💸",
+"You are built different. Unfortunately so is your response time. ⏰","Imagine getting paid on time. You can make that happen. Today. 💰",
+"Good things come to those who follow up. Great things come to those who follow up twice. ✌️","The invoice is a vibe. The unpaid invoice is a tragedy. Send it. 😤",
+"Less ghost, more GOAT. That's today's theme. 🐐","Your video work goes hard. Your inbox? Softer than a cloud. ☁️",
+"Consider this: your clients have feelings too. Check in on them. 🫶","Late delivery is a vibe killer. Don't be a vibe killer. 🚫",
+"Think of every unanswered email as a dollar flying out the window. 💨","You are a professional. Act like one until you fully become one. Then act like one more. 🎩",
+"Nobody has ever complained about too much communication from their service provider. 📢","Your reel is bussin. Your follow-up game? We're working on it. 🎬",
+"That project isn't going to deliver itself, bud. Get on it. 🚀","If your client has to reach out to YOU first, you've already lost a point. ❌",
+"An invoice sent today is rent paid next month. Do the math. 🧮","You have the talent. You have the vision. Now just... respond to the email. 📩",
+"Somewhere a deadline is crying. Go comfort it by finishing the work. 😢","Your competitors woke up 2 hours ago. Just saying. ⏳",
+"Bro. BRO. THE INVOICE. SEND THE INVOICE. 🔔","A good morning follow-up is like a hug for your business relationship. Hug your clients. 🤗",
+"Today's forecast: sunny with a chance of late invoices. Avoid that cloud. ☀️","Remember: communication is the breakfast of champions. Eat up. 🥣",
+"The camera never lies. Neither does an overdue deadline. 📷","Your creative genius needs a business partner. That business partner is called 'follow up.' 🤝",
+"Every 'I'll do it tomorrow' is costing you money. Today's your day. 💵","Plot twist: the most successful creators are also the most responsive ones. Be that. 🏆",
+"Your edit bay called. So did three clients. Guess which one's more important right now. 🎞️","Set a timer. Check your email. Reply to something. You've got 10 minutes — go. ⏱️",
+"The difference between you and your most reliable competitor? They sent the invoice already. 📬","Legend has it, if you follow up three times in a row, the client actually responds. Try it. 🧪",
+"Wake up. Log on. Show up. Repeat. That's the whole playbook. 📖","Momentum is built in the morning. Don't squander yours. ⚡",
+"If it's on the sheet, it's real. If it's in your head, it's just a dream. Open the sheet. 📊","You can sleep when the invoice clears. For now — send it. 😂",
+"Your future self is either grateful or stressed based on what you do in the next hour. Choose wisely. 🔮","New day. Same accountability. Different excuses not accepted. Let's get it. 💯"
+];
+function todaysMessage(){
+  const now = new Date();
+  const ordinal = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())/86400000) + 719163; // approx proleptic Gregorian ordinal
+  return MESSAGES[ordinal % MESSAGES.length];
+}
+
+// ---------- fallback snapshot (used if the sheet isn't publicly reachable yet) ----------
+const FALLBACK = {
+  asOf: 'Jul 2, 2026',
+  ongoing: [
+    {Project:'West Wendover Shoot Scheduling','Date Input':'3/2/2026','Proposed In-Hand Date':'4/30/2026','Late?':'VERY VERY LATE','Complete?':'TRUE'},
+    {Project:'CAMP Hero Video','Date Input':'3/10/2026','Proposed In-Hand Date':'6/1/2026','Late?':'VERY LATE','Complete?':'FALSE'},
+    {Project:'CAMP AI Video','Date Input':'3/10/2026','Proposed In-Hand Date':'6/7/2026','Late?':'VERY LATE','Complete?':'FALSE'},
+    {Project:'Neon Moon 2G Hero Video','Date Input':'5/21/2026','Proposed In-Hand Date':'6/15/2026','Late?':'Yes','Complete?':'TRUE'},
+    {Project:'History of Hash Video','Date Input':'5/5/2026','Proposed In-Hand Date':'6/15/2026','Late?':'Yes','Complete?':'TRUE'},
+    {Project:'July Campaign Hero Video','Date Input':'5/27/2026','Proposed In-Hand Date':'6/29/2026','Late?':'No','Complete?':'TRUE'},
+    {Project:'Responded to all emails?','Date Input':'5/27/2026','Proposed In-Hand Date':'Ongoing','Late?':'No','Complete?':'FALSE'},
+    {Project:'The Happy Deal Video(s)','Date Input':'5/28/26','Proposed In-Hand Date':'TBD','Late?':'No','Complete?':'FALSE'},
+    {Project:'Schedule Neon Moon 2G Shoot','Date Input':'5/28/26','Proposed In-Hand Date':'6/1/26','Late?':'Yes','Complete?':'TRUE'},
+    {Project:'Send August SIO','Date Input':'6/23/26','Proposed In-Hand Date':'7/1/26','Late?':'','Complete?':'FALSE'},
+    {Project:'Fix TNC Menu Duplication','Date Input':'','Proposed In-Hand Date':'','Late?':'','Complete?':'TRUE'}
+  ],
+  monthly: [
+    {Project:'TNC Monthly SEO Report',Status:'',Completed:''},
+    {Project:'TNC Monthly SEO Meeting',Status:'',Completed:''},
+    {Project:'THC Monthly SEO Report',Status:'Needed for May Recap',Completed:''},
+    {Project:'THC Monthly SEO Meeting',Status:'Needed for May Recap',Completed:''},
+    {Project:'TNC Monthly Invoice',Status:'',Completed:''},
+    {Project:'THC SEO Monthly Invoice',Status:'Needed for August - send on 7/1',Completed:''},
+    {Project:'TS/DRH Monthly Content Invoice',Status:'',Completed:''}
+  ],
+  creamery: [
+    {Project:'July SIO','Cream Arrangement':'$1,000.00'},
+    {Project:'Standout Summer Cream','Cream Arrangement':'$2,000.00'},
+    {Project:'Augomail Cream','Cream Arrangement':'$1,000.00'},
+    {Project:'Creamstern Cream','Cream Arrangement':'$2,000.00'},
+    {Project:'Hapizy Cream','Cream Arrangement':'$1,000.00'},
+    {Project:'Mescream','Cream Arrangement':'$1,000.00'},
+    {Project:'August SIO','Cream Arrangement':'$1,000.00'}
+  ]
+};
+
+// ---------- CSV parsing ----------
+function parseCSV(text){
+  const rows=[]; let row=[], field='', inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQuotes){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"'; i++;} else inQuotes=false; }
+      else field+=c;
+    } else {
+      if(c==='"') inQuotes=true;
+      else if(c===','){ row.push(field); field=''; }
+      else if(c==='\n' || c==='\r'){
+        if(c==='\r' && text[i+1]==='\n') i++;
+        row.push(field); field='';
+        if(row.some(v=>v!=='')) rows.push(row);
+        row=[];
+      } else field+=c;
+    }
+  }
+  if(field!=='' || row.length){ row.push(field); if(row.some(v=>v!=='')) rows.push(row); }
+  return rows;
+}
+function csvToObjects(text){
+  const rows=parseCSV(text);
+  if(!rows.length) return [];
+  const header=rows[0].map(h=>h.trim());
+  return rows.slice(1).map(r=>{
+    const obj={};
+    header.forEach((h,idx)=>obj[h]=(r[idx]||'').trim());
+    return obj;
+  });
+}
+
+// ---------- date helpers ----------
+function parseFlexDate(s){
+  if(!s) return null;
+  const t=s.trim();
+  if(!t || /tbd/i.test(t) || /ongoing/i.test(t)) return null;
+  const m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+  if(!m) return null;
+  let [,mo,da,yr]=m;
+  yr = yr.length===2 ? '20'+yr : yr;
+  return new Date(parseInt(yr),parseInt(mo)-1,parseInt(da));
+}
+function fmtDate(d){
+  if(!d) return null;
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+
+function isTruthy(v){ return /^(true|yes|1)$/i.test((v||'').trim()); }
+
+function computeStatus(proj){
+  const complete = isTruthy(proj['Complete?']);
+  const rawDate = proj['Proposed In-Hand Date'] || '';
+  const due = parseFlexDate(rawDate);
+  if(complete) return {code:'done', label:'Done', due, rawDate};
+  if(!due) return {code:'nodate', label: rawDate ? rawDate : '—', due, rawDate};
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diffDays = Math.round((due-today)/86400000);
+  if(diffDays<0){
+    const veryLate = /very/i.test(proj['Late?']||'');
+    return {code:'late', label: veryLate ? 'Very Late' : 'Late', due, rawDate, diffDays};
+  }
+  if(diffDays<=7) return {code:'soon', label:`${diffDays}d left`, due, rawDate, diffDays};
+  return {code:'upcoming', label:`${diffDays}d remaining`, due, rawDate, diffDays};
+}
+
+function money(str){
+  const n = parseFloat((str||'').replace(/[^0-9.\-]/g,''));
+  return isNaN(n) ? 0 : n;
+}
+function fmtMoney(n){
+  return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function badgeHTML(code, label){
+  return `<span class="badge b-${code}"><span class="dot"></span>${esc(label)}</span>`;
+}
+
+// ---------- render ----------
+let STATE = { ongoing:[], monthly:[], creamery:[], filter:'all', search:'' };
+const LS_KEY = 'yfn-dashboard-checks-v1';
+function getChecks(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } }
+function setChecked(id,val){ const c=getChecks(); c[id]=val; localStorage.setItem(LS_KEY, JSON.stringify(c)); }
+
+function render(){
+  const now = new Date();
+  document.getElementById('todayDate').textContent = now.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  document.getElementById('sillyMsg').textContent = todaysMessage();
+
+  const statuses = STATE.ongoing.map(p=>({p, s:computeStatus(p)}));
+  const lateProjects = statuses.filter(x=>x.s.code==='late');
+  const owedMonthly = STATE.monthly.filter(m=>!isTruthy(m.Completed));
+
+  // priority block
+  const pb = document.getElementById('priorityBlock');
+  if(lateProjects.length===0 && owedMonthly.length===0){
+    pb.innerHTML = `<div class="priority-ok">✅ All caught up — nothing late. Keep it that way.</div>`;
+  } else {
+    let html = `<div class="priority-card">`;
+    if(lateProjects.length>0){
+      html += `<div class="priority-banner">🚨 ${lateProjects.length} project${lateProjects.length===1?'':'s'} currently late — get on it</div>`;
+      html += `<table style="margin-bottom:${owedMonthly.length?'14px':'0'};"><thead><tr><th>Project</th><th>Due</th><th style="text-align:right;">Status</th></tr></thead><tbody>`;
+      lateProjects.forEach(x=>{
+        html += `<tr><td style="font-weight:600;color:var(--ink);">${esc(x.p.Project)}</td><td>${x.s.due?fmtDate(x.s.due):esc(x.s.rawDate)}</td><td style="text-align:right;">${badgeHTML('late', x.s.label)}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+    if(owedMonthly.length>0){
+      html += `<div style="color:var(--late);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px;">Monthly updates still owed</div>`;
+      html += `<div style="color:var(--graphite);font-size:14px;line-height:1.9;">`;
+      html += owedMonthly.map(m=>`☐ ${esc(m.Project)}${m.Status?` <span style="color:var(--smoke);font-size:12px;">(${esc(m.Status)})</span>`:''}`).join('<br>');
+      html += `</div>`;
+    }
+    html += `</div>`;
+    pb.innerHTML = html;
+  }
+
+  // stats
+  const totalCream = STATE.creamery.filter(c=>!/total/i.test(c.Project||'')).reduce((sum,c)=>sum+money(c['Cream Arrangement']),0);
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat"><div class="num" style="color:var(--late);">${lateProjects.length}</div><div class="lbl">Late Projects</div></div>
+    <div class="stat"><div class="num">${owedMonthly.length}</div><div class="lbl">Monthly Tasks Left</div></div>
+    <div class="stat"><div class="num" style="color:var(--signal-blue-deep);">${fmtMoney(totalCream)}</div><div class="lbl">Outstanding Cream</div></div>
+  `;
+
+  // active projects table (filter + search)
+  let filtered = statuses.filter(x=>{
+    if(STATE.filter!=='all' && x.s.code!==STATE.filter) return false;
+    if(STATE.search && !x.p.Project.toLowerCase().includes(STATE.search.toLowerCase())) return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{
+    const order = {late:0, soon:1, upcoming:2, nodate:3, done:4};
+    if(order[a.s.code]!==order[b.s.code]) return order[a.s.code]-order[b.s.code];
+    if(a.s.due && b.s.due) return a.s.due - b.s.due;
+    return 0;
+  });
+  const body = document.getElementById('projectsBody');
+  if(!filtered.length){
+    body.innerHTML = `<tr><td colspan="3" class="empty">No projects match this filter.</td></tr>`;
+  } else {
+    body.innerHTML = filtered.map(x=>{
+      const rowClass = x.s.code==='done' ? 'row-done' : '';
+      const due = x.s.due ? fmtDate(x.s.due) : (x.s.rawDate || '—');
+      return `<tr class="${rowClass}"><td style="font-weight:500;color:var(--ink);">${esc(x.p.Project)}</td><td>${esc(due)}</td><td style="text-align:right;">${badgeHTML(x.s.code, x.s.label)}</td></tr>`;
+    }).join('');
+  }
+
+  // monthly list
+  const checks = getChecks();
+  document.getElementById('monthlyList').innerHTML = STATE.monthly.map((m,i)=>{
+    const id = 'monthly-'+m.Project;
+    const checked = !!checks[id];
+    return `<label class="list-item ${checked?'checked':''}"><input type="checkbox" data-id="${esc(id)}" ${checked?'checked':''}><span class="label">${esc(m.Project)}${m.Status?` <span class="note">(${esc(m.Status)})</span>`:''}</span></label>`;
+  }).join('');
+  document.querySelectorAll('#monthlyList input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      setChecked(e.target.dataset.id, e.target.checked);
+      e.target.closest('.list-item').classList.toggle('checked', e.target.checked);
+    });
+  });
+
+  // cream table
+  const creamRows = STATE.creamery.filter(c=>!/total/i.test(c.Project||''));
+  let creamHtml = creamRows.map(c=>`<tr><td>${esc(c.Project)}</td><td class="amt-cell amt">${fmtMoney(money(c['Cream Arrangement']))}</td></tr>`).join('');
+  creamHtml += `<tr class="cream-total"><td>Total Outstanding Dairy</td><td class="amt-cell">${fmtMoney(totalCream)}</td></tr>`;
+  document.getElementById('creamBody').innerHTML = creamHtml;
+}
+
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- controls ----------
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    STATE.filter = chip.dataset.filter;
+    render();
+  });
+});
+document.getElementById('searchBox').addEventListener('input', e=>{
+  STATE.search = e.target.value;
+  render();
+});
+document.getElementById('refreshBtn').addEventListener('click', loadData);
+
+// ---------- data loading ----------
+async function fetchSheet(name){
+  const res = await fetch(csvUrl(name), {cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const text = await res.text();
+  if(/^\s*<|accounts\.google\.com/i.test(text)) throw new Error('Not public');
+  return csvToObjects(text);
+}
+
+async function loadData(){
+  const badge = document.getElementById('syncBadge');
+  badge.textContent = 'Syncing…';
+  badge.className = 'sync-badge sync-cached';
+  try{
+    const [ongoing, monthly, creamery] = await Promise.all([
+      fetchSheet('Ongoing'), fetchSheet('Monthly'), fetchSheet('Creamery')
+    ]);
+    STATE.ongoing = ongoing; STATE.monthly = monthly; STATE.creamery = creamery;
+    badge.textContent = '● Live · synced ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    badge.className = 'sync-badge sync-live';
+    document.getElementById('warnBanner').innerHTML = '';
+  } catch(err){
+    STATE.ongoing = FALLBACK.ongoing; STATE.monthly = FALLBACK.monthly; STATE.creamery = FALLBACK.creamery;
+    badge.textContent = '⚠ Cached snapshot';
+    badge.className = 'sync-badge sync-cached';
+    document.getElementById('warnBanner').innerHTML = `<div class="warn">⚠️ Live sync isn't connected yet — showing a cached snapshot from ${FALLBACK.asOf}. To enable live sync, share the Google Sheet as "Anyone with the link — Viewer" (or File → Share → Publish to web), then hit Refresh.</div>`;
+  }
+  render();
+}
+
+loadData();
+setInterval(loadData, 5*60*1000); // auto-refresh every 5 minutes
+</script>
+</body>
+</html>
